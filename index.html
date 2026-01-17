@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Football Stats</title>
+
+<style>
+/* GENERAL */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f2f2f2;
+  color: #222;
+  text-align: center;
+}
+
+/* HEADER */
+header {
+  background: #003366; /* dark football color */
+  color: white;
+  padding: 20px;
+  font-size: 1.8em;
+  font-weight: bold;
+}
+
+/* NAV BAR / MENU */
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  background: #0066cc;
+  padding: 8px;
+}
+
+nav button {
+  margin: 5px;
+  padding: 8px 16px;
+  font-size: 14px;
+  border: none;
+  border-radius: 4px;
+  background: #0099ff;
+  color: white;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+nav button:hover {
+  background: #007acc;
+}
+
+/* STATUS BOX */
+.status {
+  margin: 12px auto;
+  padding: 10px;
+  width: 90%;
+  max-width: 500px;
+  background: #e6f2ff;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+/* VISUAL CONTAINER */
+.visual-container {
+  margin: 12px auto;
+  padding: 10px;
+  width: 90%;
+  max-width: 500px;
+  background: #cce6ff;
+  border-radius: 6px;
+}
+
+.visual-item {
+  display: inline-block;
+  background: #66b3ff;
+  color: white;
+  padding: 6px 12px;
+  margin: 3px;
+  border-radius: 6px 6px 0 0;
+  font-size: 13px;
+}
+
+/* FOOTER */
+footer {
+  margin-top: 20px;
+  padding: 12px;
+  background: #003366;
+  color: white;
+  font-size: 14px;
+}
+
+/* MOBILE ADJUSTMENTS */
+@media (max-width: 600px) {
+  header { font-size: 1.4em; padding: 15px; }
+  nav button { padding: 6px 12px; font-size: 12px; }
+  .status, .visual-container { width: 95%; }
+}
+</style>
+</head>
+
+<body>
+
+<header>Football Stats Dashboard</header>
+
+<!-- NAVIGATION / CONTROL PANEL -->
+<nav>
+  <button onclick="startRamp()">Progressive Mode</button>
+  <button onclick="startHigh()">High Throughput</button>
+  <button onclick="startStandard()">Standard Rate</button>
+  <button onclick="toggleVisual()">Toggle Visual Activity</button>
+</nav>
+
+<div class="status" id="status">Initializing…</div>
+
+<div id="visual" class="visual-container"></div>
+
+<footer>© 2026 Football Stats</footer>
+
+<script>
+let interval;
+let speed = 800;
+let visualEnabled = true;
+let visualInterval;
+
+/* CORE WINDOW LOGIC */
+function openView() {
+  let w = window.open("", "_blank", "width=300,height=200");
+  if (w) w.document.write("<h1>views</h1>");
+}
+
+/* STANDARD RATE 10/sec */
+function startStandard() {
+  clearInterval(interval);
+  speed = 100;
+  interval = setInterval(openView, speed);
+  updateStatus();
+}
+
+/* PROGRESSIVE RAMP-UP */
+function startRamp() {
+  clearInterval(interval);
+  speed = 800;
+
+  interval = setInterval(() => {
+    openView();
+    if (speed > 120) {
+      speed -= 80;
+      clearInterval(interval);
+      interval = setInterval(openView, speed);
+      updateStatus();
+    }
+  }, speed);
+}
+
+/* HIGH THROUGHPUT */
+function startHigh() {
+  clearInterval(interval);
+  speed = 50;
+  interval = setInterval(openView, speed);
+  updateStatus();
+}
+
+/* VISUAL ACTIVITY */
+function startVisual() {
+  visualInterval = setInterval(() => {
+    const item = document.createElement("div");
+    item.className = "visual-item";
+    item.textContent = "views";
+    document.getElementById("visual").appendChild(item);
+  }, 120);
+}
+
+function toggleVisual() {
+  if (visualEnabled) {
+    clearInterval(visualInterval);
+    visualEnabled = false;
+  } else {
+    startVisual();
+    visualEnabled = true;
+  }
+}
+
+/* STATUS UPDATE */
+function updateStatus() {
+  document.getElementById("status").textContent =
+    "Active · rate ≈ " + Math.round(1000 / speed) + " / sec";
+}
+
+/* AUTO-ENABLE EVERYTHING ON LOAD */
+window.addEventListener("load", () => {
+  startRamp();     // progressive mode
+  startVisual();   // visual feedback
+});
+</script>
+
+</body>
+</html>
